@@ -8,8 +8,8 @@ const corsOptions = {
   origin: [
     'http://localhost:3000',
     'http://localhost:5000', 
-    'https://vibe-coding-jerry.web.app',
-    'https://vibe-coding-jerry.firebaseapp.com'
+    'https://new-osaka-backend.web.app',
+    'https://new-osaka-backend.firebaseapp.com'
   ],
   credentials: true
 };

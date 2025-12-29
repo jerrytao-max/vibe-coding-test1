@@ -322,7 +322,7 @@
             position: relative;
             box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
             animation: slide-in 0.3s ease-out;
-            max-height: 90vh; /* Allow scrolling */
+            max-height: 90vh;
             overflow-y: auto;
         }
 
@@ -366,11 +366,42 @@
             object-fit: contain;
             background: #000;
             border-radius: 2px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .modal-item img:hover {
+            transform: scale(1.05);
         }
         .modal-item p {
             font-size: 0.9rem;
             margin-top: 5px;
             color: #ddd;
+        }
+        
+        /* Image Zoom Modal */
+        .image-zoom-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .image-zoom-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border: 2px solid var(--accent-gold);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.3);
+            animation: zoom-in 0.3s ease-out;
+        }
+        
+        @keyframes zoom-in {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
         
         /* Button to open content */
@@ -444,6 +475,11 @@
                 <!-- Items injected here -->
             </div>
         </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="image-zoom-modal" class="image-zoom-overlay" onclick="closeImageZoom()">
+        <img id="zoom-image" class="image-zoom-content" src="" alt="放大圖片">
     </div>
 
     <script>
@@ -624,7 +660,7 @@
 
             container.innerHTML = tier.contents.map(c => `
                 <div class="modal-item">
-                    ${c.imgs.map(img => `<img src="./assets/${img}" loading="lazy"><br>`).join('')}
+                    ${c.imgs.map(img => `<img src="./assets/${img}" loading="lazy" onclick="openImageZoom('./assets/${img}')" title="點擊放大"><br>`).join('')}
                     <p>${c.name}</p>
                 </div>
             `).join('');
@@ -636,6 +672,19 @@
         function closeModal() {
             document.getElementById('content-modal').style.display = "none";
             document.body.style.overflow = "auto";
+        }
+
+        // Image zoom functions
+        function openImageZoom(imageSrc) {
+            const zoomModal = document.getElementById('image-zoom-modal');
+            const zoomImage = document.getElementById('zoom-image');
+            
+            zoomImage.src = imageSrc;
+            zoomModal.style.display = "flex";
+        }
+
+        function closeImageZoom() {
+            document.getElementById('image-zoom-modal').style.display = "none";
         }
 
         // Close when clicking outside
