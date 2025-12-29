@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《亂2》歲末累積儲值換好禮 | New Osaka Event</title>
+    <style>
+      /* 
+         * Theme: New Osaka (Dark, Street, Aggressive)
+         * Colors: Dark Grey (#121212), Red (#D32F2F), Gold (#FFD700)
+         */
+      :root {
+        --bg-color: #121212;
+        --card-bg: #1e1e1e;
+        --text-color: #e0e0e0;
+        --accent-red: #d32f2f;
+        --accent-gold: #ffd700;
+        --highlight-bg: rgba(255, 215, 0, 0.1);
+      }
+
+      body {
+        font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+        /* Banner Image Integration */
+        .event-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('file:///C:/Users/USER/.gemini/antigravity/brain/948a2b42-e527-4a75-9e54-9dd75e055130/new_osaka_banner_1766948642131.png');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px; /* Increased padding */
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .event-banner h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--accent-red), 0 0 20px #000;
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+
+        .event-banner h3 {
+            margin-top: 15px;
+            font-weight: 500;
+            color: #fff;
+            text-shadow: 1px 1px 3px #000;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+
+        /* ... existing styles ... */
+        .guild-banner-tag {
+            background: linear-gradient(90deg, #b78900 0%, var(--accent-gold) 50%, #b78900 100%);
+            color: #000;
+            padding: 8px 25px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            border-radius: 2px;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 0 20px var(--accent-gold);
+            animation: pulse-glow 2s infinite;
+            border: 2px solid #fff;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); box-shadow: 0 0 15px var(--accent-gold); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px var(--accent-gold), 0 0 10px #fff; }
+            100% { transform: scale(1); box-shadow: 0 0 15px var(--accent-gold); }
+        }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Calculator / 試算區 */
+      .calculator-section {
+        background-color: var(--card-bg);
+        padding: 25px;
+        border-radius: 8px;
+        margin-bottom: 40px;
+        border: 1px solid #333;
+        text-align: center;
+      }
+
+      .input-group {
+        margin: 20px 0;
+      }
+
+      input[type="number"] {
+        background: #333;
+        border: 2px solid #555;
+        color: white;
+        padding: 10px 15px;
+        font-size: 1.2rem;
+        border-radius: 4px;
+        width: 200px;
+        text-align: center;
+      }
+
+      input[type="number"]:focus {
+        border-color: var(--accent-red);
+        outline: none;
+      }
+
+      .result-display {
+        font-size: 1.2rem;
+        margin: 15px 0;
+      }
+
+      .result-display span {
+        color: var(--accent-gold);
+        font-weight: bold;
+        font-size: 1.5rem;
+      }
+
+      /* Progress Bar / 進度條 */
+      .progress-container {
+        background-color: #333;
+        height: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        margin-top: 15px;
+        position: relative;
+      }
+
+      .progress-bar {
+        background: linear-gradient(
+          90deg,
+          var(--accent-red),
+          var(--accent-gold)
+        );
+        height: 100%;
+        width: 0%;
+        transition: width 0.5s ease-in-out;
+      }
+
+      .progress-text {
+        position: absolute;
+        width: 100%;
+        text-align: center;
+        top: 0;
+        font-size: 0.8rem;
+        line-height: 20px;
+        color: #fff;
+        text-shadow: 1px 1px 2px #000;
+      }
+
+      /* Rewards Grid / 獎勵列表 */
+      .rewards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .tier-box {
+        background-color: var(--card-bg);
+        border: 1px solid #444;
+        border-radius: 8px;
+        padding: 20px;
+        position: relative;
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden; /* For image */
+      }
+
+      .item-image {
+            width: 100%;
+            height: 200px;
+            background-color: #000;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+      .tier-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      /* Update Guild Box Style */
+        .tier-box.guild-item {
+            border: 3px solid var(--accent-gold);
+            background: linear-gradient(180deg, rgba(40,40,20,0.9) 0%, rgba(20,20,20,1) 100%);
+        }
+    </style>
+  </head>
+  <body>
+    <div class="event-banner">
+      <h1 id="event-title">Loading...</h1>
+      <h3 id="event-date">Loading...</h3>
+      <br>
+      <div class="guild-banner-tag">★ GUILD SHARED EVENT / 組織共享活動 ★</div>
+      <p style="text-shadow: 1px 1px 3px #000; font-size: 1.1rem; margin-top: 15px;">一人儲值，全公會(100人)領獎！ One Pays, All Benefit!</p>
+    </div>
+
+    <div class="container">
+      <!-- Calculator -->
+      <div class="calculator-section">
+        <h2>儲值試算 (Recharge Calculator)</h2>
+        <p>目前的活動匯率：儲值 1,000 TWD = 1 積分</p>
+
+        <div class="input-group">
+          <input
+            type="number"
+            id="recharge-input"
+            placeholder="輸入 TWD 金額"
+            oninput="calculatePoints()"
+          />
+        </div>
+
+        <div class="result-display">
+          您將獲得 / You will get: <span id="points-display">0</span> 積分
+          (Points)
+        </div>
+
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+          <div class="progress-text" id="progress-text">
+            輸入金額查看進度 / Enter amount to see progress
+          </div>
+        </div>
+      </div>
+
+      <!-- Rewards -->
+      <div class="rewards-grid" id="rewards-container">
+        <!-- Items injected by JS -->
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>
+        ※ 注意事項：本活動為模擬頁面，僅供測試使用。 / This is a mock event
+        page.
+      </p>
+      <p>&copy; 2025 New Osaka Project.</p>
+    </div>
+
+    <script>
+      // CONFIG / 設定
+      const CONFIG = {
+            title: "《亂2》歲末累積儲值換好禮",
+            date: "2025/12/26 12:00 ~ 2026/01/15 10:00",
+            exchange_rate: 1000,
+            tiers: [
+                {
+                    id: "copper_box",
+                    name: "歲末寶箱(銅)",
+                    points: 100,
+                    price_twd: 100000,
+                    description: "基本的補給箱。 Basic supply box.",
+                    is_guild: false,
+                    image: "file:///C:/Users/USER/.gemini/antigravity/brain/948a2b42-e527-4a75-9e54-9dd75e055130/copper_box_icon_1766948668896.png"
+                },
+                {
+                    id: "silver_box",
+                    name: "歲末寶箱(銀)",
+                    points: 300,
+                    price_twd: 300000,
+                    description: "含有稀有道具。 Contains rare items.",
+                    is_guild: false,
+                    // Re-use copper for now or placeholder
+                    image: "file:///C:/Users/USER/.gemini/antigravity/brain/948a2b42-e527-4a75-9e54-9dd75e055130/copper_box_icon_1766948668896.png" 
+                },
+                {
+                    id: "gold_box",
+                    name: "歲末寶箱(金) - 組織共享",
+                    points: 1000,
+                    price_twd: 1000000,
+                    description: "最高榮耀！開啟後，會長與最多100名成員皆可獲得限定服裝。",
+                    is_guild: true,
+                    guild_desc: "★ 1人買單，100人享受 (Max 100 Members) ★",
+                    image: "file:///C:/Users/USER/.gemini/antigravity/brain/948a2b42-e527-4a75-9e54-9dd75e055130/gold_guild_box_icon_1766948655100.png"
+                }
+            ]
+        };
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('event-title').textContent = CONFIG.title;
+            document.getElementById('event-date').textContent = CONFIG.date;
+            renderRewards();
+        });
+
+        // Calculate points from TWD input
+        function calculatePoints() {
+            const input = document.getElementById('recharge-input');
+            const twd = parseInt(input.value) || 0;
+            const points = Math.floor(twd / CONFIG.exchange_rate);
+            
+            document.getElementById('points-display').textContent = points;
+            updateProgress(points);
+        }
+
+        // Update progress bar
+        function updateProgress(currentPoints) {
+            const maxPoints = Math.max(...CONFIG.tiers.map(t => t.points));
+            const percentage = Math.min((currentPoints / maxPoints) * 100, 100);
+            
+            document.getElementById('progress-bar').style.width = percentage + '%';
+            
+            // Find next tier
+            const nextTier = CONFIG.tiers.find(t => t.points > currentPoints);
+            if (nextTier) {
+                document.getElementById('progress-text').textContent = 
+                    `距離 ${nextTier.name} 還需 ${nextTier.points - currentPoints} 積分`;
+            } else {
+                document.getElementById('progress-text').textContent = '已達最高等級！';
+            }
+        }
+
+        // Render reward tiers
+        function renderRewards() {
+            const container = document.getElementById('rewards-container');
+            
+            CONFIG.tiers.forEach(tier => {
+                const tierElement = document.createElement('div');
+                tierElement.className = `tier-box ${tier.is_guild ? 'guild-item' : ''}`;
+                
+                tierElement.innerHTML = `
+                    <img src="${tier.image}" alt="${tier.name}" class="item-image" onerror="this.style.display='none'">
+                    <h3>${tier.name}</h3>
+                    <p><strong>需要積分:</strong> ${tier.points}</p>
+                    <p><strong>等值 TWD:</strong> ${tier.price_twd.toLocaleString()}</p>
+                    <p>${tier.description}</p>
+                    ${tier.guild_desc ? `<p style="color: var(--accent-gold); font-weight: bold;">${tier.guild_desc}</p>` : ''}
+                    <button onclick="redeemReward('${tier.id}')" style="
+                        background: var(--accent-red);
+                        color: white;
+                        border: none;
+                        padding: 10px 20px;
+                        border-radius: 4px;
+                        cursor: pointer;
+                        margin-top: 10px;
+                    ">兌換 Redeem</button>
+                `;
+                
+                container.appendChild(tierElement);
+            });
+        }
+
+        // Redeem reward (placeholder)
+        function redeemReward(tierId) {
+            alert(`兌換功能開發中... Redeem function for ${tierId} coming soon!`);
+        }
+    </script>
+  </body>
+</html>

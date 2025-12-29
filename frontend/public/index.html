@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>《亂2》歲末累積儲值換好禮 | New Osaka Event</title>
+    <style>
+        /* 
+         * Theme: New Osaka (Dark, Street, Aggressive)
+         * Colors: Dark Grey (#121212), Red (#D32F2F), Gold (#FFD700)
+         */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-red: #D32F2F;
+            --accent-gold: #FFD700;
+            --highlight-bg: rgba(255, 215, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Banner Image Integration */
+        .event-banner {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('./assets/banner.png'); /* Relative path */
+            background-size: cover;
+            background-position: center;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-gold);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        .event-banner h1 {
+            font-size: 3.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--accent-red), 0 0 20px #000;
+            letter-spacing: 4px;
+            font-weight: 900;
+        }
+
+        .event-banner h3 {
+            margin-top: 15px;
+            font-weight: 500;
+            color: #fff;
+            text-shadow: 1px 1px 3px #000;
+            background: rgba(0,0,0,0.4);
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 4px;
+        }
+
+        .guild-banner-tag {
+            background: linear-gradient(90deg, #b78900 0%, var(--accent-gold) 50%, #b78900 100%);
+            color: #000;
+            padding: 8px 25px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            border-radius: 2px;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 0 20px var(--accent-gold);
+            animation: pulse-glow 2s infinite;
+            border: 2px solid #fff;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(1); box-shadow: 0 0 15px var(--accent-gold); }
+            50% { transform: scale(1.05); box-shadow: 0 0 30px var(--accent-gold), 0 0 10px #fff; }
+            100% { transform: scale(1); box-shadow: 0 0 15px var(--accent-gold); }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Calculator / 試算區 */
+        .calculator-section {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        input[type="number"] {
+            background: #333;
+            border: 2px solid #555;
+            color: white;
+            padding: 10px 15px;
+            font-size: 1.2rem;
+            border-radius: 4px;
+            width: 200px;
+            text-align: center;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--accent-red);
+            outline: none;
+        }
+
+        .result-display {
+            font-size: 1.2rem;
+            margin: 15px 0;
+        }
+
+        .result-display span {
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        /* Progress Bar / 進度條 */
+        .progress-container {
+            background-color: #333;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+            position: relative;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-red), var(--accent-gold));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .progress-text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 0;
+            font-size: 0.8rem;
+            line-height: 20px;
+            color: #fff;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        /* Rewards Grid / 獎勵列表 */
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .tier-box {
+            background-color: var(--card-bg);
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 20px;
+            position: relative;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden; 
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background-color: #000;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+        .tier-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .tier-box.guild-item {
+            border: 3px solid var(--accent-gold);
+            background: linear-gradient(180deg, rgba(40,40,20,0.9) 0%, rgba(20,20,20,1) 100%);
+        }
+
+        .tier-box h3 {
+            margin-top: 0;
+            color: var(--accent-red);
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+        }
+
+        .tier-box.guild-item h3 {
+            color: var(--accent-gold);
+        }
+
+        .tier-info {
+            flex-grow: 1;
+        }
+
+        .price-tag {
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .price-tag strong {
+            color: #ccc;
+        }
+
+        .guild-badge {
+            background-color: var(--accent-red);
+            color: white;
+            font-size: 0.8rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .guild-desc {
+            color: var(--accent-gold);
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            border-top: 1px dashed #555;
+            padding-top: 10px;
+        }
+
+        .redeem-btn {
+            background-color: #444;
+            color: #aaa;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 4px;
+            margin-top: 20px;
+            cursor: not-allowed;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .redeem-btn.active {
+            background-color: var(--accent-red);
+            color: white;
+            cursor: pointer;
+        }
+
+        .redeem-btn.active:hover {
+            background-color: #b71c1c;
+        }
+
+        /* Tooltip / 提示框 */
+        .tooltip {
+            visibility: hidden;
+            width: 200px;
+            background-color: black;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 110%;
+            left: 50%; 
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            border: 1px solid var(--accent-gold);
+        }
+
+        .guild-item:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            border: 2px solid var(--accent-gold);
+            border-radius: 8px;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            animation: slide-in 0.3s ease-out;
+            max-height: 90vh; /* Allow scrolling */
+            overflow-y: auto;
+        }
+
+        @keyframes slide-in {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .modal-close:hover { color: var(--accent-red); }
+
+        .modal-header {
+            border-bottom: 1px solid #444;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .modal-title { font-size: 1.8rem; color: var(--accent-gold); margin: 0; }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+        .modal-item {
+            background: #2a2a2a;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .modal-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 2px;
+        }
+        .modal-item p {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #ddd;
+        }
+        
+        /* Button to open content */
+        .view-content-btn {
+            background: transparent;
+            border: 1px solid #666;
+            color: #ccc;
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .view-content-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="event-banner">
+        <h1 id="event-title">Loading...</h1>
+        <h3 id="event-date">Loading...</h3>
+        <br>
+        <div class="guild-banner-tag">★ GUILD SHARED EVENT / 組織共享活動 ★</div>
+        <p style="text-shadow: 1px 1px 3px #000; font-size: 1.1rem; margin-top: 15px;">一人儲值，全公會(100人)領獎！ One Pays, All Benefit!</p>
+    </div>
+
+    <div class="container">
+        <!-- Calculator -->
+        <div class="calculator-section">
+            <h2>儲值試算 (Recharge Calculator)</h2>
+            <p>目前的活動匯率：儲值 1,000 TWD = 1 積分</p>
+            
+            <div class="input-group">
+                <input type="number" id="recharge-input" placeholder="輸入 TWD 金額" oninput="calculatePoints()">
+            </div>
+
+            <div class="result-display">
+                您將獲得 / You will get: <span id="points-display">0</span> 積分 (Points)
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+                <div class="progress-text" id="progress-text">輸入金額查看進度 / Enter amount to see progress</div>
+            </div>
+        </div>
+
+        <!-- Rewards -->
+        <div class="rewards-grid" id="rewards-container">
+            <!-- Items injected by JS -->
+            <p style="text-align:center; width:100%;">Connecting to Server...</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>※ 注意事項：本活動為正式佈署頁面。 / This is the deployed event page.</p>
+        <p>&copy; 2025 New Osaka Project.</p>
+    </div>
+
+    <!-- Modal Structure -->
+    <div id="content-modal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">寶箱內容</h3>
+            </div>
+            <div id="modal-items-container" class="modal-grid">
+                <!-- Items injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Embedded CONFIG Data / 內嵌配置資料
+        const EMBEDDED_CONFIG = {
+            title: "《乱2》歲末累積儲值換好禮",
+            date: "2025/12/26 12:00 ~ 2026/01/15 10:00",
+            exchange_rate: 1000,
+            tiers: [
+                {
+                    id: "copper_box",
+                    name: "歲末寶箱(銅)",
+                    points: 100,
+                    price_twd: 100000,
+                    description: "隨機獲得以下其一組織寶箱：街頭鬥牛(墨綠/藍/黃/亮綠)、復古運動(墨綠)。",
+                    is_guild: false,
+                    image_ref: "copper_box.png",
+                    contents: [
+                        { name: "街頭鬥牛服裝(墨綠)", imgs: ["real/image1.jpeg", "real/image2.jpeg"] },
+                        { name: "街頭鬥牛服裝(藍)", imgs: ["real/image3.jpeg", "real/image4.jpeg"] },
+                        { name: "街頭鬥牛服裝(黃)", imgs: ["real/image5.jpeg", "real/image6.jpeg"] },
+                        { name: "街頭鬥牛服裝(亮綠)", imgs: ["real/image7.jpeg", "real/image8.jpeg"] },
+                        { name: "復古運動服裝(墨綠)", imgs: ["real/image9.jpeg", "real/image10.jpeg"] }
+                    ]
+                },
+                {
+                    id: "silver_box",
+                    name: "歲末寶箱(銀)",
+                    points: 300,
+                    price_twd: 300000,
+                    description: "隨機獲得以下其一組織寶箱：瑾美、到江、中倫、旺方、北依學生制服。",
+                    is_guild: false,
+                    image_ref: "copper_box.png",
+                    contents: [
+                        { name: "瑾美學生制服", imgs: ["real/image11.jpeg", "real/image12.jpeg"] },
+                        { name: "到江學生制服", imgs: ["real/image13.jpeg", "real/image14.jpeg"] },
+                        { name: "中倫學生制服", imgs: ["real/image15.jpeg", "real/image16.jpeg"] },
+                        { name: "旺方學生制服", imgs: ["real/image17.jpeg", "real/image18.jpeg"] },
+                        { name: "北依學生制服", imgs: ["real/image19.jpeg", "real/image20.jpeg"] }
+                    ] 
+                },
+                {
+                    id: "gold_box",
+                    name: "歲末寶箱(金)",
+                    points: 1000,
+                    price_twd: 1000000,
+                    description: "隨機獲得以下其一稀有服裝：聖誕服裝、夢幻聖誕樹、夢幻聖誕、聖誕巡禮。",
+                    is_guild: false, 
+                    guild_desc: "★ 內含稀有服裝 (Rare Costumes) ★", 
+                    image_ref: "gold_box.png",
+                    contents: [
+                        { name: "聖誕服裝", imgs: ["real/image21.jpeg", "real/image22.jpeg"] },
+                        { name: "夢幻聖誕樹服裝", imgs: ["real/image23.jpeg", "real/image24.jpeg"] },
+                        { name: "夢幻聖誕服裝", imgs: ["real/image25.jpeg", "real/image26.jpeg"] },
+                        { name: "聖誕巡禮服裝", imgs: ["real/image27.jpeg", "real/image28.jpeg"] }
+                    ]
+                }
+            ]
+        };
+        
+        // Static Data Configuration / 靜態資料配置
+        // For demo purposes, using embedded data / 示範用途，使用內嵌資料
+        let API_BASE_URL = null; // Use embedded data / 使用內嵌資料 
+
+        // Initialize / 初始化
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Use embedded data for static deployment / 使用內嵌資料進行靜態佈署
+                CONFIG = EMBEDDED_CONFIG;
+                console.log("Using embedded data / 使用內嵌資料");
+                
+                // Update UI / 更新介面
+                document.getElementById('event-title').textContent = CONFIG.title;
+                document.getElementById('event-date').textContent = "活動時間: " + CONFIG.date;
+                renderRewards();
+                
+                // Re-calculate if input has content / 重新計算輸入內容
+                if(document.getElementById('recharge-input').value) {
+                    calculatePoints();
+                }
+
+            } catch (error) {
+                console.error("Failed to load config / 無法載入配置:", error);
+                document.getElementById('rewards-container').innerHTML = 
+                    `<p style="color:red; text-align:center;">
+                        Error loading event data / 無法載入活動資料<br>
+                        ${error.message}
+                     </p>`;
+            }
+        });
+
+        // Logic: Calculate Points
+        function calculatePoints() {
+            if (!CONFIG) return;
+            const input = document.getElementById('recharge-input').value;
+            const points = Math.floor(input / CONFIG.exchange_rate);
+            
+            // Update Display
+            document.getElementById('points-display').textContent = points;
+            
+            // Update Progress
+            updateProgress(points);
+            
+            // Update Buttons
+            updateButtons(points);
+        }
+
+        // Logic: Progress Bar
+        function updateProgress(currentPoints) {
+            if (!CONFIG) return;
+            // Find next target
+            let nextTier = null;
+            for (let tier of CONFIG.tiers) {
+                if (currentPoints < tier.points) {
+                    nextTier = tier;
+                    break;
+                }
+            }
+
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('progress-text');
+
+            if (nextTier) {
+                const percentage = Math.max(0, Math.min(100, (currentPoints / nextTier.points) * 100));
+                bar.style.width = percentage + "%";
+                const needed = (nextTier.points - currentPoints) * CONFIG.exchange_rate;
+                text.textContent = `距離 ${nextTier.name} 還差 ${needed.toLocaleString()} TWD (${nextTier.points - currentPoints} 積分)`;
+            } else {
+                bar.style.width = "100%";
+                text.textContent = "已達成最高門檻！ Max Tier Reached!";
+            }
+        }
+
+        // Logic: Render Rewards
+        function renderRewards() {
+            if (!CONFIG) return;
+            const container = document.getElementById('rewards-container');
+            container.innerHTML = CONFIG.tiers.map(item => `
+                <div class="tier-box ${item.is_guild ? 'guild-item' : ''}" id="card-${item.id}">
+                    ${item.is_guild ? '<div class="guild-badge">GUILD SHARED</div>' : ''}
+                    <img src="./assets/${item.image_ref}" alt="${item.name}" class="item-image">
+                    <div class="tier-info">
+                        <h3>${item.name}</h3>
+                        <div class="price-tag">
+                            需 <strong>${item.points}</strong> 積分 
+                            <br>
+                            (約 TWD ${item.price_twd.toLocaleString()})
+                        </div>
+                        <p>${item.description}</p>
+                        
+                        ${item.contents ? `
+                            <button class="view-content-btn" onclick="openModal('${item.id}')">
+                                查看內容物 / View Contents (${item.contents.length})
+                            </button>
+                        ` : ''}
+
+                        ${item.is_guild ? `
+                            <div class="guild-desc">${item.guild_desc}</div>
+                            <div class="tooltip">開啟後自己與組織所有成員可獲得... (Shared Reward)</div>
+                        ` : ''}
+
+                    </div>
+                    <button class="redeem-btn" id="btn-${item.id}" onclick="redeem('${item.id}', '${item.name}', ${item.points})">
+                        積分不足 (Insufficient)
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Logic: Modal
+        function openModal(tierId) {
+            const tier = CONFIG.tiers.find(t => t.id === tierId);
+            if (!tier || !tier.contents) return;
+
+            const modal = document.getElementById('content-modal');
+            const container = document.getElementById('modal-items-container');
+            document.getElementById('modal-title').textContent = tier.name + " - 內容物";
+
+            container.innerHTML = tier.contents.map(c => `
+                <div class="modal-item">
+                    ${c.imgs.map(img => `<img src="./assets/${img}" loading="lazy"><br>`).join('')}
+                    <p>${c.name}</p>
+                </div>
+            `).join('');
+
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden"; // Prevent bg scroll
+        }
+
+        function closeModal() {
+            document.getElementById('content-modal').style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        // Close when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('content-modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // ... update buttons logic ...
+        function updateButtons(points) {
+            if (!CONFIG) return;
+            CONFIG.tiers.forEach(item => {
+                const btn = document.getElementById(`btn-${item.id}`);
+                if (points >= item.points) {
+                    btn.classList.add('active');
+                    btn.textContent = "立即兌換 (Redeem Now)";
+                    btn.disabled = false;
+                } else {
+                    btn.classList.remove('active');
+                    btn.textContent = "積分不足 (Insufficient)";
+                    btn.disabled = true;
+                }
+            });
+        }
+        
+        // Mock redeem function / 模擬兌換功能
+        async function redeem(id, name, cost) {
+            const currentInput = document.getElementById('recharge-input').value;
+            const currentPoints = Math.floor(currentInput / CONFIG.exchange_rate);
+
+            if (currentPoints >= cost) {
+                // Simulate successful redemption / 模擬成功兌換
+                alert(`[SUCCESS / 成功] ${name} 兌換成功! Redemption successful! (Static Demo / 靜態示範)`);
+            } else {
+                alert(`[FAIL / 失敗] 積分不足！需要 ${cost} 積分。 Insufficient points! Need ${cost} points.`);
+            }
+        }
+    </script>
+</body>
+</html>
